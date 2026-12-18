@@ -54,6 +54,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/users/verify-otp").permitAll()
                         // refresh token
                         .requestMatchers(HttpMethod.POST, "/api/users/refresh").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/schedule/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/seats").permitAll()
                         // everything else needs authentication
                         .anyRequest().authenticated()
                 )
